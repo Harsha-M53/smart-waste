@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Waste Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header id="topbar" hidden>
+    <div class="brand">Smart Waste <span class="muted"></span></div>
+    <div class="who">
+      <span id="whoName"></span> <span id="whoRole" class="pill"></span>
+      <span id="bell" class="bell" title="Alerts">🔔 <b id="bellCount">0</b></span>
+      <button id="logoutBtn" class="ghost">Log out</button>
+    </div>
+  </header>
+
+  <div id="toasts"></div>
+
+  <!-- LOGIN / SIGN UP -->
+  <main id="authView" class="auth">
+    <div class="card auth-card">
+      <h1>♻ Smart Waste Management</h1>
+      <p class="muted">Live bin monitoring for cleaner cities</p>
+      <form id="authForm">
+        <div id="signupFields" hidden>
+          <label>Name <input id="aName" autocomplete="name"></label>
+          <label>Your area
+            <select id="aZone"><option>Zone A</option><option>Zone B</option><option>Zone C</option></select>
+          </label>
+        </div>
+        <label>Email <input id="aEmail" type="email" required autocomplete="email"></label>
+        <label>Password <input id="aPass" type="password" minlength="6" required autocomplete="current-password"></label>
+        <button id="authBtn" type="submit">Log in</button>
+        <p id="authMsg" class="msg"></p>
+      </form>
+      <p class="muted small">
+        <a href="#" id="authToggle">New citizen? Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <!-- ADMIN -->
+  <main id="adminView" hidden>
+    <section class="cards" id="adminCards"></section>
+    <section class="card"><h2>Bins <span class="live">● live</span></h2><div id="adminBins" class="table-wrap"></div></section>
+    <div class="two">
+      <section class="card"><h2>Fill history</h2>
+        <select id="chartBin"></select>
+        <div class="chart-box"><canvas id="histChart"></canvas></div>
+      </section>
+      <section class="card"><h2>Alert log</h2><div id="adminAlerts"></div></section>
+    </div>
+    <div class="two">
+      <section class="card"><h2>Citizen reports</h2><div id="adminReports"></div></section>
+      <section class="card"><h2>Recent pickups</h2><div id="adminPickups"></div></section>
+    </div>
+  </main>
+
+  <!-- WORKER -->
+  <main id="workerView" hidden>
+    <section class="cards" id="workerCards"></section>
+    <section class="card"><h2>My pickup queue <span class="live">● live</span></h2><div id="workerQueue"></div></section>
+    <div class="two">
+      <section class="card"><h2>Assigned reports</h2><div id="workerReports"></div></section>
+      <section class="card"><h2>Notifications <button id="markRead" class="ghost small">Mark all read</button></h2><div id="workerNotifs"></div></section>
+    </div>
+  </main>
+
+  <!-- CUSTOMER -->
+  <main id="customerView" hidden>
+    <section class="card"><h2>Bins in <span id="custZone"></span> <span class="live">● live</span></h2><div id="custBins" class="grid"></div></section>
+    <div class="two">
+      <section class="card"><h2>Report a problem</h2>
+        <form id="reportForm">
+          <label>Bin (optional) <select id="rBin"></select></label>
+          <label>Issue
+            <select id="rType"><option>Overfilled</option><option>Not cleaned in a while</option><option>Other</option></select>
+          </label>
+          <label>Details <textarea id="rDesc" rows="3" required maxlength="300" placeholder="What did you notice?"></textarea></label>
+          <button type="submit">Submit report</button>
+          <p id="reportMsg" class="msg"></p>
+        </form>
+      </section>
+      <section class="card"><h2>My reports</h2><div id="custReports"></div></section>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

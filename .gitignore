@@ -1,0 +1,13 @@
+# secrets - never commit
+.env
+*.env
+!.env.example
+
+# python / node
+__pycache__/
+.venv/
+node_modules/
+
+# AI coding agent tooling & logs
+.agents/
+.rederive/

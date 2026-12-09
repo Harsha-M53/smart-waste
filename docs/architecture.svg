@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#44574d"/>
+    </marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="600" fill="#ffffff"/>
+  <text x="500" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#17251e">Smart Waste Management - Architecture &amp; Data Flow (SDG 11)</text>
+
+  <!-- Simulator -->
+  <rect x="25" y="200" width="195" height="120" rx="10" fill="#eef3ff" stroke="#3b5bdb" stroke-width="1.5"/>
+  <text x="122" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#1c3aa9">Python Simulator</text>
+  <text x="122" y="250" text-anchor="middle" font-size="12" fill="#333">simulator.py (on demand)</text>
+  <text x="122" y="268" text-anchor="middle" font-size="12" fill="#333">fake fill-level readings</text>
+  <text x="122" y="290" text-anchor="middle" font-size="11" fill="#777">your laptop · service key in .env</text>
+
+  <!-- Supabase container -->
+  <rect x="265" y="48" width="490" height="520" rx="14" fill="#f6fbf8" stroke="#1f7a4d" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="280" y="70" font-size="13" font-weight="700" fill="#1f7a4d">☁ SUPABASE CLOUD (free tier)</text>
+
+  <rect x="290" y="86" width="440" height="52" rx="8" fill="#ffffff" stroke="#1f7a4d"/>
+  <text x="510" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#17251e">REST API (PostgREST)</text>
+  <text x="510" y="127" text-anchor="middle" font-size="11" fill="#555">table reads/writes + RPC functions, over HTTPS</text>
+
+  <rect x="290" y="172" width="440" height="128" rx="8" fill="#ffffff" stroke="#1f7a4d"/>
+  <text x="510" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#17251e">PostgreSQL database</text>
+  <g font-size="11" fill="#17251e" text-anchor="middle">
+    <rect x="305" y="205" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="367" y="223">readings</text>
+    <rect x="447" y="205" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="509" y="223">bins (+ alert_sent)</text>
+    <rect x="589" y="205" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="651" y="223">notifications</text>
+    <rect x="305" y="245" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="367" y="263">pickups (verified)</text>
+    <rect x="447" y="245" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="509" y="263">reports</text>
+    <rect x="589" y="245" width="125" height="28" rx="5" fill="#e5f4ea" stroke="#9bd0b0"/><text x="651" y="263">profiles (roles)</text>
+  </g>
+
+  <rect x="290" y="336" width="440" height="84" rx="8" fill="#fff4e0" stroke="#e08a00" stroke-width="1.8"/>
+  <text x="510" y="359" text-anchor="middle" font-size="13" font-weight="700" fill="#8a4f00">⚡ Cloud function: process_reading() trigger</text>
+  <text x="510" y="380" text-anchor="middle" font-size="11.5" fill="#333">fill ≥ 80 and alert_sent = false → status Critical, alert_sent = true,</text>
+  <text x="510" y="396" text-anchor="middle" font-size="11.5" fill="#333">write in-app alert once · fill &lt; 80 → re-arm flag · low reading → verify pickup</text>
+  <text x="510" y="412" text-anchor="middle" font-size="10.5" fill="#8a4f00">serverless, event-driven, no server to manage</text>
+
+  <rect x="290" y="458" width="212" height="86" rx="8" fill="#ffffff" stroke="#1f7a4d"/>
+  <text x="396" y="481" text-anchor="middle" font-size="13" font-weight="700" fill="#17251e">Auth + Row Level Security</text>
+  <text x="396" y="501" text-anchor="middle" font-size="11" fill="#555">one login · JWT · role from profiles</text>
+  <text x="396" y="517" text-anchor="middle" font-size="11" fill="#555">admin / worker / customer see</text>
+  <text x="396" y="531" text-anchor="middle" font-size="11" fill="#555">only what their role allows</text>
+
+  <rect x="518" y="458" width="212" height="86" rx="8" fill="#ffffff" stroke="#1f7a4d"/>
+  <text x="624" y="481" text-anchor="middle" font-size="13" font-weight="700" fill="#17251e">Realtime (WebSocket)</text>
+  <text x="624" y="501" text-anchor="middle" font-size="11" fill="#555">pushes row changes to every</text>
+  <text x="624" y="517" text-anchor="middle" font-size="11" fill="#555">open browser tab instantly</text>
+  <text x="624" y="531" text-anchor="middle" font-size="11" fill="#555">(no page refresh)</text>
+
+  <!-- Hosting + browsers -->
+  <rect x="800" y="48" width="180" height="70" rx="10" fill="#f3f0ff" stroke="#6741d9" stroke-width="1.5"/>
+  <text x="890" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#4527a0">Static hosting</text>
+  <text x="890" y="96" text-anchor="middle" font-size="11.5" fill="#333">Netlify / GitHub Pages</text>
+  <text x="890" y="110" text-anchor="middle" font-size="10.5" fill="#777">HTML + JS dashboard</text>
+
+  <rect x="790" y="190" width="200" height="355" rx="10" fill="#fff0f0" stroke="#c0392b" stroke-width="1.5"/>
+  <text x="890" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#922b21">Browser dashboards</text>
+  <g font-size="11.5" fill="#333" text-anchor="middle">
+    <rect x="806" y="228" width="168" height="76" rx="6" fill="#fff" stroke="#e0a5a0"/>
+    <text x="890" y="246" font-weight="700">Admin</text><text x="890" y="262">cards · bin table · alert log</text><text x="890" y="277">assign workers · reports</text><text x="890" y="292">history chart</text>
+    <rect x="806" y="312" width="168" height="76" rx="6" fill="#fff" stroke="#e0a5a0"/>
+    <text x="890" y="330" font-weight="700">Worker</text><text x="890" y="346">critical-first queue</text><text x="890" y="361">Mark Emptied · assigned</text><text x="890" y="376">reports · notifications</text>
+    <rect x="806" y="396" width="168" height="76" rx="6" fill="#fff" stroke="#e0a5a0"/>
+    <text x="890" y="414" font-weight="700">Customer</text><text x="890" y="430">bin status in own zone</text><text x="890" y="445">report an issue</text><text x="890" y="460">track report status</text>
+  </g>
+
+  <!-- Arrows -->
+  <g fill="none" stroke="#44574d" stroke-width="1.8" marker-end="url(#ar)">
+    <path d="M220,250 L245,250 L245,112 L290,112"/>                 <!-- 1 sim -> API -->
+    <path d="M510,138 L510,172"/>                                    <!-- API -> DB -->
+    <path d="M440,300 L440,336"/>                                    <!-- 2 DB -> trigger -->
+    <path d="M580,336 L580,300"/>                                    <!-- 3 trigger -> DB -->
+    <path d="M730,236 L748,236 L748,486 L730,486"/>                  <!-- DB -> realtime (4) -->
+    <path d="M730,530 L790,530"/>                                    <!-- realtime -> browsers (4) -->
+    <path d="M890,118 L890,190"/>                                    <!-- hosting -> browsers -->
+  </g>
+  <path d="M790,250 L772,250 L772,112 L730,112" fill="none" stroke="#c0392b" stroke-width="1.8" marker-end="url(#arr)"/> <!-- 6 browser -> API -->
+
+  <!-- Step badges -->
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+    <circle cx="245" cy="180" r="11" fill="#3b5bdb"/><text x="245" y="184">1</text>
+    <circle cx="440" cy="318" r="11" fill="#e08a00"/><text x="440" y="322">2</text>
+    <circle cx="580" cy="318" r="11" fill="#e08a00"/><text x="580" y="322">3</text>
+    <circle cx="748" cy="370" r="11" fill="#1f7a4d"/><text x="748" y="374">4</text>
+    <circle cx="772" cy="160" r="11" fill="#c0392b"/><text x="772" y="164">5</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="25" y="350" width="215" height="232" rx="8" fill="#fafafa" stroke="#ddd"/>
+  <g font-size="11.5" fill="#222">
+    <text x="37" y="372" font-weight="700">Data flow</text>
+    <text x="37" y="392"><tspan font-weight="700" fill="#3b5bdb">1</tspan> Simulator inserts a</text><text x="52" y="407">reading (HTTPS, on demand)</text>
+    <text x="37" y="430"><tspan font-weight="700" fill="#e08a00">2</tspan> INSERT fires the trigger</text>
+    <text x="37" y="453"><tspan font-weight="700" fill="#e08a00">3</tspan> Function updates bin,</text><text x="52" y="468">raises ONE alert, verifies</text><text x="52" y="483">pickups</text>
+    <text x="37" y="506"><tspan font-weight="700" fill="#1f7a4d">4</tspan> Realtime pushes changes</text><text x="52" y="521">to all open browsers</text>
+    <text x="37" y="544"><tspan font-weight="700" fill="#c0392b">5</tspan> Browser reads data / calls</text><text x="52" y="559">Mark Emptied (RPC)</text>
+  </g>
+  <text x="890" y="495" text-anchor="middle" font-size="11" fill="#777">Mark Emptied → step 5 → DB →</text>
+  <text x="890" y="510" text-anchor="middle" font-size="11" fill="#777">step 4: every tab updates</text>
+</svg>
